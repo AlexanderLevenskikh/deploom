@@ -1,0 +1,7 @@
+.installed-report { width: min(660px, 92vw); max-height: 85vh; padding: 22px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; overflow-wrap: anywhere; }
+.installed-report::backdrop { background: rgb(10 25 40 / 42%); }
+.installed-report h2 { margin-top: 0; }
+.installed-report input { margin-top: 8px; max-width: 100%; }
+.installed-report table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.installed-report th, .installed-report td { text-align: left; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+.installed-report form { display: flex; justify-content: flex-end; margin-top: 18px; }
