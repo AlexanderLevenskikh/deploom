@@ -7,6 +7,7 @@ import { WorkspaceDialog } from './components/WorkspaceDialog'
 import { FlowWorkspace } from './components/FlowWorkspace'
 import { ProjectSurfaceProvider, useProjectSurfaceHosts } from './components/ProjectSurfaces'
 import { AppUpdateControl } from './components/AppUpdateControl'
+import { InstalledReport } from './components/InstalledReport'
 import { DefenderExclusionControl } from './components/DefenderExclusionControl'
 import { ProjectJournal } from './components/ProjectJournal'
 import { ProjectRail } from './components/ProjectRail'
@@ -81,6 +82,7 @@ function App() {
         <div className="app-brand"><div className="brand-mark small"><GitFork size={18} /></div><strong>DepLoom</strong></div>
         <div className="workspace-select"><span>Workspace</span><QuickSelect value={details.workspace.id} options={payload.state.workspaces.map((workspace) => ({ value: workspace.id, label: workspace.name }))} onChange={(value) => void flow.selectWorkspace(value)} ariaLabel="Workspace" /></div>
         <div className="header-actions">
+          <InstalledReport />
           <AppUpdateControl status={flow.updateStatus} currentVersion={payload.appVersion} blocked={flow.workspaceBusy || maintenanceBlocked || projectScenario?.running === true || projectScenario?.state === 'agent-waiting' || flow.projectAudit.view?.lifecycle.phase === 'running' || Boolean(flow.iterativeAttempt && ['starting', 'running', 'waiting'].includes(flow.iterativeAttempt.status))} onCheck={flow.checkForUpdates} onInstall={flow.installUpdate} />
           <details className="app-settings-menu"><summary aria-label={t('app.shellSettings')}><Settings size={18} /></summary><div className="app-settings-popover">
           <div className="theme-switch" role="group" aria-label={t('app.theme.interface')}>
